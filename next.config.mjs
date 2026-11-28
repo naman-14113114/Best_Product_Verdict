@@ -51,6 +51,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/disclosure",
+        destination: "/advertiser-disclosure",
+        permanent: true,
+      },
+      {
         source: "/ad-disclosure",
         destination: "/advertiser-disclosure",
         permanent: true,

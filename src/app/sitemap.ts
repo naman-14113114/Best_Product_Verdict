@@ -4,6 +4,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
     "/top-10",
+    "/best-led-face-mask-uk",
     "/best-led-face-mask-uk-2026",
     "/best-electric-toothbrush-uk-2026",
     "/best-electric-toothbrush-au-2026",
