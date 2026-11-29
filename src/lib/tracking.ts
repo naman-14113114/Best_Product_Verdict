@@ -3,7 +3,7 @@ interface OutboundEvent { product_title: string; product_rank: number; product_c
 declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[];
-    gtag?: (command: string, event: string, data: OutboundEvent) => void;
+    gtag?: (...args: unknown[]) => void;
     uetq?: unknown[];
   }
 }

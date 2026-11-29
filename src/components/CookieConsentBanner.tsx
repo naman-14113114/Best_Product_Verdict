@@ -7,6 +7,7 @@ import { ShieldCheck, X } from "lucide-react";
 declare global {
   interface Window {
     uetq?: unknown[];
+    gtag?: (...args: unknown[]) => void;
     clarity?: (command: string, ...args: unknown[]) => void;
     bpvUpdateConsent?: (status: "granted" | "denied") => void;
   }
@@ -40,6 +41,18 @@ export const CookieConsentBanner: React.FC = () => {
       window.uetq = window.uetq || [];
       window.uetq.push("consent", "update", {
         ad_storage: status,
+      });
+    } catch {
+      // Fail safely
+    }
+
+    // Update Google Consent Mode v2
+    try {
+      window.gtag?.("consent", "update", {
+        ad_storage: status,
+        ad_user_data: status,
+        ad_personalization: status,
+        analytics_storage: status,
       });
     } catch {
       // Fail safely

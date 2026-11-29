@@ -57,8 +57,13 @@ export default function RootLayout({
         <Footer />
         <CookieConsentBanner />
         <Script id="microsoft-consent-default" strategy="beforeInteractive">
-          {`(function(){window.uetq=window.uetq||[];var c="denied";try{if(window.localStorage.getItem("bpv_cookie_consent")==="granted"){c="granted";}}catch(e){}window.uetq.push("consent","default",{"ad_storage":c});})();`}
+          {`(function(){window.uetq=window.uetq||[];window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=window.gtag||gtag;var c="denied";try{if(window.localStorage.getItem("bpv_cookie_consent")==="granted"){c="granted";}}catch(e){}window.uetq.push("consent","default",{"ad_storage":c});gtag("consent","default",{"ad_storage":c,"ad_user_data":c,"ad_personalization":c,"analytics_storage":c,"wait_for_update":500});gtag("set","url_passthrough",true);gtag("set","linker",{"domains":["bestproductverdict.com","www.bestproductverdict.com","buudy.co.uk","www.buudy.co.uk","buudy.com","www.buudy.com"],"accept_incoming":true});gtag("js",new Date());gtag("config","AW-11011334237");})();`}
         </Script>
+        <Script
+          id="google-ads-gtag"
+          src="https://www.googletagmanager.com/gtag/js?id=AW-11011334237"
+          strategy="afterInteractive"
+        />
         <Script id="microsoft-uet-355062041" strategy="afterInteractive">
           {`(function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti: "355062041",enableAutoSpaTracking: true});`}
         </Script>
