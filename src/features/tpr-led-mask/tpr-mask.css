@@ -79,7 +79,8 @@
 
 /* Ensure metric progress bars animate with smooth 1s ease-out transition */
 .tpr-led-mask [data-led-metric] {
-  transition: width 1s ease-out !important;
+  transition: width 1s cubic-bezier(0, 0, 0.2, 1) !important;
+  will-change: width;
 }
 
 /* Prevent double-translation from global Tailwind transform combining with reference.css translate */

@@ -65,10 +65,39 @@ export function TprLedMaskControls() {
       } catch (_) {}
     });
 
-    // 4. Metric progress bars intersection observer
+    // 4. Metric progress bars intersection observer & animation
     let observer: IntersectionObserver | null = null;
     const setupObserver = () => {
       if (observer) observer.disconnect();
+
+      const animateBar = (bar: HTMLElement) => {
+        if (bar.dataset.animated === "true") return;
+        const metric = bar.dataset.ledMetric;
+        if (!metric) return;
+        bar.dataset.animated = "true";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            bar.style.width = `${metric}%`;
+          });
+        });
+      };
+
+      // Fallback: auto-detect any metric bars if data-led-metric was omitted
+      root.querySelectorAll<HTMLElement>(".h-2\\.5.bg-slate-100").forEach((container) => {
+        const bar = container.querySelector<HTMLElement>(".bg-emerald-500");
+        if (!bar) return;
+        if (!bar.dataset.ledMetric) {
+          const prev = container.previousElementSibling;
+          const match = prev?.textContent?.match(/(\d+)%/);
+          if (match && match[1]) {
+            bar.dataset.ledMetric = match[1];
+            bar.style.width = "0%";
+          }
+        }
+      });
+
+      const bars = root.querySelectorAll<HTMLElement>("[data-led-metric]");
+      if (!bars.length) return;
 
       observer = new IntersectionObserver(
         (entries) => {
@@ -80,21 +109,23 @@ export function TprLedMaskControls() {
                 ? target
                 : target.querySelector<HTMLElement>("[data-led-metric]")
             ) || target;
-            const metric = bar.dataset.ledMetric;
-            if (metric) {
-              requestAnimationFrame(() => {
-                bar.style.width = `${metric}%`;
-              });
-            }
+            animateBar(bar);
             observer?.unobserve(target);
           }
         },
-        { threshold: 0, rootMargin: "0px 0px -20px 0px" }
+        { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
       );
 
-      root.querySelectorAll<HTMLElement>("[data-led-metric]").forEach((bar) => {
+      bars.forEach((bar) => {
         const observable = bar.parentElement || bar;
-        observer?.observe(observable);
+        const rect = observable.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          setTimeout(() => {
+            animateBar(bar);
+          }, 150);
+        } else {
+          observer?.observe(observable);
+        }
       });
     };
 
