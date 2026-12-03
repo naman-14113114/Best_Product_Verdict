@@ -315,7 +315,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
               </h3>
               <p className="font-sans text-sm sm:text-base text-slate-600 mb-6">
                 Full-coverage facial and cervical neck phototherapy with 7 clinical wavelengths, medical-grade silicone, and
-                exclusive Cyber Monday 3 free gifts suite (£128 value).
+                exclusive Christmas 3 free gifts suite (£128 value).
               </p>
             </div>
 
@@ -356,7 +356,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 rounded-none bg-slate-900 text-[#f9ad26] border border-[#f9ad26]/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                    CYBER MONDAY SALE
+                    CHRISTMAS SALE
                   </span>
                 </div>
 
@@ -386,7 +386,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={16} className="text-blue-600 shrink-0" />
-                    <span><strong>Cyber Monday 3 Free Gifts Suite (£128 Value):</strong> Case (£39) + Torch (£70) + Guide (£19).</span>
+                    <span><strong>Christmas 3 Free Gifts Suite (£128 Value):</strong> Case (£39) + Torch (£70) + Guide (£19).</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={16} className="text-blue-600 shrink-0" />
