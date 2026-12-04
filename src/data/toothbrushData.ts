@@ -98,7 +98,7 @@ export const TOOTHBRUSH_PRODUCTS: ToothbrushProduct[] = [
     isWinner: true,
     ctaText: "Official Website",
     voucher: {
-      code: "BLACKFRIDAY10",
+      code: "MIROOOO10",
       status: "active",
       discountText: "10% Extra Discount Applied",
       note: "Active & Tested Today • Free UK Tracked Delivery Included",
@@ -416,7 +416,7 @@ export const TOOTHBRUSH_PRODUCTS_AU: ToothbrushProduct[] = [
     isWinner: true,
     ctaText: "Official Website",
     voucher: {
-      code: "BLACKFRIDAY10",
+      code: "MIROOOO10",
       status: "active",
       discountText: "10% Extra Discount Applied",
       note: "Active & Tested Today • Free Australia Tracked Delivery Included",
@@ -740,7 +740,7 @@ export const TOOTHBRUSH_PRODUCTS_US: ToothbrushProduct[] = [
     isWinner: true,
     ctaText: "Official Website",
     voucher: {
-      code: "BLACKFRIDAY10",
+      code: "MIROOOO10",
       status: "active",
       discountText: "10% Extra Discount Applied",
       note: "Active & Tested Today • Free US Tracked Delivery Included",

@@ -576,7 +576,7 @@ function PackagePanel({
         <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-6">
           While doing our research, we found that Miroooo is currently running a{" "}
           <span className="bg-[#fef3c7] text-slate-900 font-extrabold px-2 py-0.5 rounded">
-            Black Friday Early Access Sale
+            Christmas Sale
           </span>{" "}
           where you can get these premium accessories bundled for free with every order.
         </p>
@@ -780,7 +780,7 @@ function ProductCard({
               {isWinner && (
                 <div className="flex justify-center mb-1.5">
                   <span className="inline-flex items-center gap-1 rounded-none bg-slate-900 text-[#f9ad26] border border-[#f9ad26]/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-black uppercase tracking-wider shadow-xs whitespace-nowrap">
-                    BLACK FRIDAY EARLY ACCESS
+                    CHRISTMAS SALE
                   </span>
                 </div>
               )}
@@ -1449,7 +1449,7 @@ function CompetitorComparisonTable({ market = "uk" }: { market?: ToothbrushMarke
                           </div>
                           {prod.rank === 1 && (
                             <span className="inline-flex items-center gap-1 rounded-none bg-slate-900 text-[#f9ad26] border border-[#f9ad26]/40 px-2 py-0.5 text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                              BLACK FRIDAY
+                              CHRISTMAS SALE
                             </span>
                           )}
                         </div>
