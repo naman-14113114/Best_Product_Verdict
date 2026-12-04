@@ -607,7 +607,7 @@ function PackagePanel({
           className="w-full"
           market={market}
         >
-          {product.ctaText || "CHECK AVAILABILITY"}
+          Check Availability
         </OfficialButton>
       </div>
     </div>
