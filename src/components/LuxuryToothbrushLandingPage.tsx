@@ -13,7 +13,6 @@ import {
   HelpCircle,
   Sparkles,
   Award,
-  Timer,
 } from "lucide-react";
 import {
   MIROOOO_PRODUCT_URL,
@@ -57,60 +56,6 @@ function getMarketFormattedDate(market: ToothbrushMarket = "uk"): string {
 
 function getUkFormattedDate(): string {
   return getMarketFormattedDate("uk");
-}
-
-/* Midnight Countdown Timer Hook per market timezone */
-function useMarketMidnightTimer(market: ToothbrushMarket = "uk") {
-  const tzMap: Record<ToothbrushMarket, string> = {
-    uk: "Europe/London",
-    au: "Australia/Sydney",
-    us: "America/New_York",
-  };
-  const timeZone = tzMap[market] || "Europe/London";
-
-  const [timeLeft, setTimeLeft] = useState<{ hours: string; minutes: string; seconds: string }>({
-    hours: "07",
-    minutes: "42",
-    seconds: "18",
-  });
-
-  useEffect(() => {
-    const calculateTimeLeft = () => {
-      try {
-        const now = new Date();
-        const marketTimeString = now.toLocaleString("en-US", { timeZone });
-        const marketDate = new Date(marketTimeString);
-
-        const nextMidnight = new Date(marketDate);
-        nextMidnight.setHours(24, 0, 0, 0);
-
-        const diffMs = nextMidnight.getTime() - marketDate.getTime();
-        const totalSeconds = Math.max(0, Math.floor(diffMs / 1000));
-
-        const h = Math.floor(totalSeconds / 3600);
-        const m = Math.floor((totalSeconds % 3600) / 60);
-        const s = totalSeconds % 60;
-
-        setTimeLeft({
-          hours: String(h).padStart(2, "0"),
-          minutes: String(m).padStart(2, "0"),
-          seconds: String(s).padStart(2, "0"),
-        });
-      } catch {
-        // Fallback gracefully
-      }
-    };
-
-    calculateTimeLeft();
-    const interval = setInterval(calculateTimeLeft, 1000);
-    return () => clearInterval(interval);
-  }, [timeZone]);
-
-  return timeLeft;
-}
-
-function useUkMidnightTimer() {
-  return useMarketMidnightTimer("uk");
 }
 
 /* Tracking / Attribution handler */
@@ -544,13 +489,11 @@ function PackagePanel({
   product,
   loadingTarget,
   setLoadingTarget,
-  timer,
   market = "uk",
 }: {
   product: ToothbrushProduct;
   loadingTarget: string | null;
   setLoadingTarget: (target: string) => void;
-  timer: { hours: string; minutes: string; seconds: string };
   market?: ToothbrushMarket;
 }) {
   const giftValues = {
@@ -655,24 +598,6 @@ function PackagePanel({
           </div>
         </div>
 
-        {/* Voucher Bar */}
-        {product.voucher && (
-          <div className="mb-6 p-3 bg-white border border-[#b8d2fb] rounded-xl flex items-center justify-between gap-2 shadow-xs">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-xs sm:text-sm font-black text-[#1d4a93] tracking-wider uppercase">
-                COUPON: {product.voucher.code}
-              </span>
-              <span className="text-xs text-slate-500 hidden sm:inline">
-                ({product.voucher.discountText})
-              </span>
-            </div>
-            <div className="bg-slate-900 text-white font-mono font-bold text-[11px] sm:text-xs px-2.5 py-1 rounded-lg flex items-center gap-1.5 shrink-0">
-              <Timer size={13} className="text-[#f9ad26]" />
-              <span>{timer.hours}h {timer.minutes}m {timer.seconds}s</span>
-            </div>
-          </div>
-        )}
-
         <OfficialButton
           href={product.link}
           targetId="miroooo-package-panel"
@@ -694,13 +619,11 @@ function ProductCard({
   product,
   loadingTarget,
   setLoadingTarget,
-  timer,
   market = "uk",
 }: {
   product: ToothbrushProduct;
   loadingTarget: string | null;
   setLoadingTarget: (target: string) => void;
-  timer: { hours: string; minutes: string; seconds: string };
   market?: ToothbrushMarket;
 }) {
   const isWinner = product.isWinner;
@@ -942,7 +865,6 @@ function ProductCard({
               product={product}
               loadingTarget={loadingTarget}
               setLoadingTarget={setLoadingTarget}
-              timer={timer}
               market={market}
             />
           )}
@@ -1628,7 +1550,6 @@ export function LuxuryToothbrushLandingPage({
   const currentMarket: ToothbrushMarket = market || guide?.market || "uk";
   const [marketDate, setMarketDate] = useState("");
   const [loadingTarget, setLoadingTarget] = useState<string | null>(null);
-  const timer = useMarketMidnightTimer(currentMarket);
 
   useEffect(() => {
     setMarketDate(getMarketFormattedDate(currentMarket));
@@ -1822,7 +1743,6 @@ export function LuxuryToothbrushLandingPage({
               product={product}
               loadingTarget={loadingTarget}
               setLoadingTarget={setLoadingTarget}
-              timer={timer}
               market={currentMarket}
             />
           ))}

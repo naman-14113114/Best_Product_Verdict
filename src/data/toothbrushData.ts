@@ -40,12 +40,6 @@ export interface ToothbrushProduct {
   link: string;
   isWinner: boolean;
   ctaText: string;
-  voucher: {
-    code: string;
-    status: "active" | "expired";
-    discountText: string;
-    note: string;
-  };
   description: string[];
   metrics: Metric[];
   pros: string[];
@@ -97,12 +91,6 @@ export const TOOTHBRUSH_PRODUCTS: ToothbrushProduct[] = [
     link: MIROOOO_PRODUCT_URL,
     isWinner: true,
     ctaText: "Official Website",
-    voucher: {
-      code: "MIROOOO10",
-      status: "active",
-      discountText: "10% Extra Discount Applied",
-      note: "Active & Tested Today • Free UK Tracked Delivery Included",
-    },
     description: [
       "The Miroooo Brush X2 earns our #1 ranking for UK buyers in 2026 because it decisively leads every usability and engineering benchmark we tested. Weighing just <b>51g</b>, it is the lightest electric toothbrush on the market, crafted from a seamless mould-resistant aerospace aluminium unibody. It features an industry-leading <b>90+ days of battery life</b> per charge, universal USB-C charging for effortless travel with no extra proprietary chargers, and operates with whisper-quiet acoustics <b>under 45dB</b> to eliminate morning motor buzz. Each package includes a <b>Luxury Travel Case</b>, <b>Wall-Mounted Storage</b>, and <b>Free Brush Heads</b>, backed by a verified 4.9★ customer rating, 90-day money-back guarantee, and 3-year comprehensive warranty.",
       "Cleaning performance is equally uncompromising. The Miroooo Brush X2 features a dentist-recommended 45° Bass sweep that angles acoustic micro-vibrations along the gumline for deep subgingival plaque removal, 3 tailored brushing modes (Standard, Whitening, and Deep Clean), and an active smart pressure sensor halo ring with real-time visual alerts to protect sensitive gums and enamel from excessive brushing force.",
@@ -180,12 +168,6 @@ export const TOOTHBRUSH_PRODUCTS: ToothbrushProduct[] = [
     link: "https://amzn.to/4wLZUyf",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "ORALB10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Amazon UK Terms Apply",
-    },
     description: [
       "Securing our <b>#2 runner-up position</b>, the Oral-B iO Series 6 appeals to UK shoppers who prioritise interactive digital feedback and familiar rotary mechanical brushing. The handset incorporates an interactive monochrome <b>OLED display</b> that presents real-time quadrant countdowns, battery indicators, and mode selection, harmonised with a 360-degree <b>smart pressure sensor ring</b> that illuminates green under optimal force and signals red if excess pressure threatens delicate gum tissue. Its classic circular head cups individual dental contours effectively, delivering robust mechanical scrubbing across 5 bespoke cleaning routines.",
       "Nevertheless, significant compromises in acoustic refinement, physical ergonomics, and ongoing ownership expenses prevent it from capturing top honours. Tipping the scales at a hefty <b>140g</b>, the chunky polycarbonate chassis feels noticeably cumbersome, while the internal oscillating gearbox produces an aggressive <b>64dB mechanical roar</b> that vibrates intensely through teeth and jawbone. Compounding these ergonomic drawbacks, the modest <b>14-day battery duration</b> requires bi-weekly charging via an outdated two-pin bathroom socket, and proprietary iO replacement heads command an extortionate <b>£8 to £12 each</b>, imposing steep recurring maintenance costs on top of the steep <b>£129.99 upfront outlay</b>.",
@@ -237,12 +219,6 @@ export const TOOTHBRUSH_PRODUCTS: ToothbrushProduct[] = [
     link: "https://link.amazon/B0ad5Rtl8",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "SONIC10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Amazon UK Terms Apply",
-    },
     description: [
       "Awarded our <b>#3 ranking</b>, the Philips Sonicare DiamondClean 9000 remains celebrated for its elegant vanity presentation and signature <b>inductive charging glass tumbler</b>. Generating up to 62,000 acoustic bristle sweeps per minute, its high-velocity magnetic driver creates dynamic fluid micro-bubbles designed to flush interdental gaps and loosen plaque along the gingival border. Embedded <b>BrushSync microchip technology</b> automatically tracks head usage to remind users when bristles have deteriorated, while the satin-touch composite exterior provides four personalised programmes across three intensity settings.",
       "However, this luxury aesthetic carries substantial clinical and commercial compromises for British householders. At an initial investment of <b>£124.99</b>, the heavy <b>135g composite body</b> feels bulky during extended use, whilst the high-frequency sonic resonance emits an irritating, high-pitched <b>56–60dB whine</b> in close proximity to the ear. Furthermore, runtime is restricted to an unexceptional <b>14 days</b>, mandating constant reliance on a cumbersome countertop tumbler wired to a two-pin shaver plug, and official replacement heads remain exorbitantly priced at <b>£9 to £12 per head</b> alongside a standard 28-day retailer return policy.",
@@ -294,12 +270,6 @@ export const TOOTHBRUSH_PRODUCTS: ToothbrushProduct[] = [
     link: "https://amzn.to/4wRV2YF",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "SURI10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Amazon UK Terms Apply",
-    },
     description: [
       "Holding our <b>#4 position</b>, the SURI Pro 2.0 is engineered around an admirable eco-friendly ethos, combining modular aluminium casing with compostable <b>cornstarch-derived brush heads</b>, plant-based castor-oil bristles, and a complimentary UK post-back recycling scheme. Its slender minimalist profile features an integrated <b>Touchsense™ haptic sensor</b> that gently pulses to warn against excessive brushing force, whilst magnetic USB-C recharging provides a respectable <b>34-day battery reserve</b> that noticeably outlasts standard high-street appliances.",
       "Despite these commendable ecological intentions, intensive testing uncovers severe durability and economic shortcomings. At a standalone price of <b>£85</b>, the starter package provides neither extra refill heads nor a travel case, leaving buyers poorly equipped out of the box. Over sustained use, persistent bathroom humidity causes the organic cornstarch necks to develop <b>hairline fractures</b> and loosen upon the vibrating steel drive shaft, noticeably dissipating cleaning power. The magnetic mirror dock tends to accumulate unsightly <b>black mould</b> behind its adhesive mount, and proprietary replacement heads cost a steep <b>£14.99 per 2-pack</b>, significantly driving up ownership costs without offering multi-mode versatility or smart companion guidance.",
@@ -351,12 +321,6 @@ export const TOOTHBRUSH_PRODUCTS: ToothbrushProduct[] = [
     link: "https://link.amazon/B0erAArJa",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "IO3OFF",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Amazon UK Terms Apply",
-    },
     description: [
       "Occupying our <b>#5 ranking</b>, the Oral-B iO3 Matt Black acts as the entry-level portal into Oral-B's magnetic micro-vibration lineup at an initial cost of <b>£75</b>. It retains the brand's celebrated circular bristle geometry for mechanical tooth-by-tooth plaque removal, supplemented by an omnidirectional <b>360° smart pressure ring</b> that illuminates red to protect sensitive gums from abrasive scrubbing. The unit offers three baseline programmes (Daily Clean, Sensitive, and Whitening) and includes a hard plastic travel case suited for transit.",
       "Regrettably, to meet this lower price tier, Oral-B stripped away virtually all the technological enhancements that define modern smart toothbrushes. The iO3 completely omits an <b>interactive OLED screen</b> and Bluetooth synchronisation, leaving users without quadrant timing guidance or missed-zone habit tracking. Furthermore, the handle weighs a cumbersome <b>136g</b> in hand, the internal motor emits a rasping <b>64dB mechanical drone</b>, and the uninspired <b>14-day battery</b> demands an excruciating 16-hour recharge cycle via a legacy two-pin plug. When combined with proprietary iO refills running <b>£8 to £12 apiece</b> and an inflexible 30-day retail return window, the long-term cost proposition falls substantially short of modern unibody aluminium alternatives.",
@@ -415,12 +379,6 @@ export const TOOTHBRUSH_PRODUCTS_AU: ToothbrushProduct[] = [
     link: MIROOOO_PRODUCT_URL_AU,
     isWinner: true,
     ctaText: "Official Website",
-    voucher: {
-      code: "MIROOOO10",
-      status: "active",
-      discountText: "10% Extra Discount Applied",
-      note: "Active & Tested Today • Free Australia Tracked Delivery Included",
-    },
     description: [
       "The Miroooo Brush X2 earns our #1 ranking for Australian buyers in 2026 because it decisively leads every usability and engineering benchmark we tested. Weighing just <b>51g</b>, it is the lightest electric toothbrush on the market, crafted from a seamless mould-resistant aerospace aluminium unibody. It features an industry-leading <b>90+ days of battery life</b> per charge, universal USB-C charging for effortless travel with no extra proprietary chargers, and operates with whisper-quiet acoustics <b>under 45dB</b> to eliminate morning motor buzz. Each package includes a <b>Luxury Travel Case</b>, <b>Wall-Mounted Storage</b>, and <b>Free Brush Heads</b>, backed by a verified 4.9★ customer rating, 90-day money-back guarantee, and 3-year comprehensive warranty.",
       "Cleaning performance is equally uncompromising. The Miroooo Brush X2 features a dentist-recommended 45° Bass sweep that angles acoustic micro-vibrations along the gumline for deep subgingival plaque removal, 3 tailored brushing modes (Standard, Whitening, and Deep Clean), and an active smart pressure sensor halo ring with real-time visual alerts to protect sensitive gums and enamel from excessive brushing force.",
@@ -500,12 +458,6 @@ export const TOOTHBRUSH_PRODUCTS_AU: ToothbrushProduct[] = [
     link: "https://amzn.to/4wLZUyf",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "ORALB10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Retailer Terms Apply",
-    },
     description: [
       "Securing our <b>#2 runner-up position</b>, the Oral-B iO Series 6 appeals to Australian shoppers who prioritise interactive digital feedback and familiar rotary mechanical brushing. The handset incorporates an interactive monochrome <b>OLED display</b> that presents real-time quadrant countdowns, battery indicators, and mode selection, harmonised with a 360-degree <b>smart pressure sensor ring</b> that illuminates green under optimal force and signals red if excess pressure threatens delicate gum tissue. Its classic circular head cups individual dental contours effectively, delivering robust mechanical scrubbing across 5 bespoke cleaning routines.",
       "Nevertheless, significant compromises in acoustic refinement, physical ergonomics, and ongoing ownership expenses prevent it from capturing top honours. Tipping the scales at a hefty <b>140g</b>, the chunky polycarbonate chassis feels noticeably cumbersome, while the internal oscillating gearbox produces an aggressive <b>64dB mechanical roar</b> that vibrates intensely through teeth and jawbone. Compounding these ergonomic drawbacks, the modest <b>14-day battery duration</b> requires bi-weekly charging via a bulky stand, and proprietary iO replacement heads command an extortionate <b>$16 to $24 each</b>, imposing steep recurring maintenance costs on top of the steep <b>$249.99 upfront outlay</b>.",
@@ -559,12 +511,6 @@ export const TOOTHBRUSH_PRODUCTS_AU: ToothbrushProduct[] = [
     link: "https://link.amazon/B0ad5Rtl8",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "SONIC10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Retailer Terms Apply",
-    },
     description: [
       "Awarded our <b>#3 ranking</b>, the Philips Sonicare DiamondClean 9000 remains celebrated for its elegant vanity presentation and signature <b>inductive charging glass tumbler</b>. Generating up to 62,000 acoustic bristle sweeps per minute, its high-velocity magnetic driver creates dynamic fluid micro-bubbles designed to flush interdental gaps and loosen plaque along the gingival border. Embedded <b>BrushSync microchip technology</b> automatically tracks head usage to remind users when bristles have deteriorated, while the satin-touch composite exterior provides four personalised programmes across three intensity settings.",
       "However, this luxury aesthetic carries substantial clinical and commercial compromises for Australian householders. At an initial investment of <b>$299.99</b>, the heavy <b>135g composite body</b> feels bulky during extended use, whilst the high-frequency sonic resonance emits an irritating, high-pitched <b>56–60dB whine</b> in close proximity to the ear. Furthermore, runtime is restricted to an unexceptional <b>14 days</b>, mandating constant reliance on a cumbersome countertop tumbler, and official replacement heads remain exorbitantly priced at <b>$18 to $25 per head</b> alongside a standard 28-day retailer return policy.",
@@ -618,12 +564,6 @@ export const TOOTHBRUSH_PRODUCTS_AU: ToothbrushProduct[] = [
     link: "https://amzn.to/4wRV2YF",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "SURI10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Retailer Terms Apply",
-    },
     description: [
       "Holding our <b>#4 position</b>, the SURI Pro 2.0 is engineered around an admirable eco-friendly ethos, combining modular aluminium casing with compostable <b>cornstarch-derived brush heads</b>, plant-based castor-oil bristles, and a complimentary post-back recycling scheme. Its slender minimalist profile features an integrated <b>Touchsense™ haptic sensor</b> that gently pulses to warn against excessive brushing force, whilst magnetic USB-C recharging provides a respectable <b>34-day battery reserve</b> that noticeably outlasts standard high-street appliances.",
       "Despite these commendable ecological intentions, intensive testing uncovers severe durability and economic shortcomings. At a standalone price of <b>$149</b>, the starter package provides neither extra refill heads nor a travel case, leaving buyers poorly equipped out of the box. Over sustained use, persistent bathroom humidity causes the organic cornstarch necks to develop <b>hairline fractures</b> and loosen upon the vibrating steel drive shaft, noticeably dissipating cleaning power. The magnetic mirror dock tends to accumulate unsightly <b>black mould</b> behind its adhesive mount, and proprietary replacement heads cost a steep <b>$28 per 2-pack</b>, significantly driving up ownership costs without offering multi-mode versatility or smart companion guidance.",
@@ -677,12 +617,6 @@ export const TOOTHBRUSH_PRODUCTS_AU: ToothbrushProduct[] = [
     link: "https://link.amazon/B0erAArJa",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "IO3OFF",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Retailer Terms Apply",
-    },
     description: [
       "Occupying our <b>#5 ranking</b>, the Oral-B iO3 Matt Black acts as the entry-level portal into Oral-B's magnetic micro-vibration lineup at an initial cost of <b>$99</b>. It retains the brand's celebrated circular bristle geometry for mechanical tooth-by-tooth plaque removal, supplemented by an omnidirectional <b>360° smart pressure ring</b> that illuminates red to protect sensitive gums from abrasive scrubbing. The unit offers three baseline programmes (Daily Clean, Sensitive, and Whitening) and includes a hard plastic travel case suited for transit.",
       "Regrettably, to meet this lower price tier, Oral-B stripped away virtually all the technological enhancements that define modern smart toothbrushes. The iO3 completely omits an <b>interactive OLED screen</b> and Bluetooth synchronisation, leaving users without quadrant timing guidance or missed-zone habit tracking. Furthermore, the handle weighs a cumbersome <b>136g</b> in hand, the internal motor emits a rasping <b>64dB mechanical drone</b>, and the uninspired <b>14-day battery</b> demands an excruciating 16-hour recharge cycle. When combined with proprietary iO refills running <b>$16 to $24 apiece</b> and an inflexible 30-day retail return window, the long-term cost proposition falls substantially short of modern unibody aluminium alternatives.",
@@ -739,12 +673,6 @@ export const TOOTHBRUSH_PRODUCTS_US: ToothbrushProduct[] = [
     link: MIROOOO_PRODUCT_URL_US,
     isWinner: true,
     ctaText: "Official Website",
-    voucher: {
-      code: "MIROOOO10",
-      status: "active",
-      discountText: "10% Extra Discount Applied",
-      note: "Active & Tested Today • Free US Tracked Delivery Included",
-    },
     description: [
       "The Miroooo Brush X2 earns our #1 ranking for US buyers in 2026 because it decisively leads every usability and engineering benchmark we tested. Weighing just <b>51g</b>, it is the lightest electric toothbrush on the market, crafted from a seamless mould-resistant aerospace aluminium unibody. It features an industry-leading <b>90+ days of battery life</b> per charge, universal USB-C charging for effortless travel with no extra proprietary chargers, and operates with whisper-quiet acoustics <b>under 45dB</b> to eliminate morning motor buzz. Each package includes a <b>Luxury Travel Case</b>, <b>Wall-Mounted Storage</b>, and <b>Free Brush Heads</b>, backed by a verified 4.9★ customer rating, 90-day money-back guarantee, and 3-year comprehensive warranty.",
       "Cleaning performance is equally uncompromising. The Miroooo Brush X2 features a dentist-recommended 45° Bass sweep that angles acoustic micro-vibrations along the gumline for deep subgingival plaque removal, 3 tailored brushing modes (Standard, Whitening, and Deep Clean), and an active smart pressure sensor halo ring with real-time visual alerts to protect sensitive gums and enamel from excessive brushing force.",
@@ -824,12 +752,6 @@ export const TOOTHBRUSH_PRODUCTS_US: ToothbrushProduct[] = [
     link: "https://amzn.to/4wLZUyf",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "ORALB10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Retailer Terms Apply",
-    },
     description: [
       "Securing our <b>#2 runner-up position</b>, the Oral-B iO Series 6 appeals to US shoppers who prioritise interactive digital feedback and familiar rotary mechanical brushing. The handset incorporates an interactive monochrome <b>OLED display</b> that presents real-time quadrant countdowns, battery indicators, and mode selection, harmonised with a 360-degree <b>smart pressure sensor ring</b> that illuminates green under optimal force and signals red if excess pressure threatens delicate gum tissue. Its classic circular head cups individual dental contours effectively, delivering robust mechanical scrubbing across 5 bespoke cleaning routines.",
       "Nevertheless, significant compromises in acoustic refinement, physical ergonomics, and ongoing ownership expenses prevent it from capturing top honours. Tipping the scales at a hefty <b>140g</b>, the chunky polycarbonate chassis feels noticeably cumbersome, while the internal oscillating gearbox produces an aggressive <b>64dB mechanical roar</b> that vibrates intensely through teeth and jawbone. Compounding these ergonomic drawbacks, the modest <b>14-day battery duration</b> requires bi-weekly charging via a basic stand, and proprietary iO replacement heads command an extortionate <b>$10 to $15 each</b>, imposing steep recurring maintenance costs on top of the steep <b>$149.99 upfront outlay</b>.",
@@ -883,12 +805,6 @@ export const TOOTHBRUSH_PRODUCTS_US: ToothbrushProduct[] = [
     link: "https://link.amazon/B0ad5Rtl8",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "SONIC10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Retailer Terms Apply",
-    },
     description: [
       "Awarded our <b>#3 ranking</b>, the Philips Sonicare DiamondClean 9000 remains celebrated for its elegant vanity presentation and signature <b>inductive charging glass tumbler</b>. Generating up to 62,000 acoustic bristle sweeps per minute, its high-velocity magnetic driver creates dynamic fluid micro-bubbles designed to flush interdental gaps and loosen plaque along the gingival border. Embedded <b>BrushSync microchip technology</b> automatically tracks head usage to remind users when bristles have deteriorated, while the satin-touch composite exterior provides four personalised programmes across three intensity settings.",
       "However, this luxury aesthetic carries substantial clinical and commercial compromises for US householders. At an initial investment of <b>$199.99</b>, the heavy <b>135g composite body</b> feels bulky during extended use, whilst the high-frequency sonic resonance emits an irritating, high-pitched <b>56–60dB whine</b> in close proximity to the ear. Furthermore, runtime is restricted to an unexceptional <b>14 days</b>, mandating constant reliance on a cumbersome countertop tumbler, and official replacement heads remain exorbitantly priced at <b>$12 to $16 per head</b> alongside a standard 28-day retailer return policy.",
@@ -942,12 +858,6 @@ export const TOOTHBRUSH_PRODUCTS_US: ToothbrushProduct[] = [
     link: "https://amzn.to/4wRV2YF",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "SURI10",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Retailer Terms Apply",
-    },
     description: [
       "Holding our <b>#4 position</b>, the SURI Pro 2.0 is engineered around an admirable eco-friendly ethos, combining modular aluminium casing with compostable <b>cornstarch-derived brush heads</b>, plant-based castor-oil bristles, and a complimentary post-back recycling scheme. Its slender minimalist profile features an integrated <b>Touchsense™ haptic sensor</b> that gently pulses to warn against excessive brushing force, whilst magnetic USB-C recharging provides a respectable <b>34-day battery reserve</b> that noticeably outlasts standard high-street appliances.",
       "Despite these commendable ecological intentions, intensive testing uncovers severe durability and economic shortcomings. At a standalone price of <b>$92</b>, the starter package provides neither extra refill heads nor a travel case, leaving buyers poorly equipped out of the box. Over sustained use, persistent bathroom humidity causes the organic cornstarch necks to develop <b>hairline fractures</b> and loosen upon the vibrating steel drive shaft, noticeably dissipating cleaning power. The magnetic mirror dock tends to accumulate unsightly <b>black mould</b> behind its adhesive mount, and proprietary replacement heads cost a steep <b>$18 per 2-pack</b>, significantly driving up ownership costs without offering multi-mode versatility or smart companion guidance.",
@@ -1001,12 +911,6 @@ export const TOOTHBRUSH_PRODUCTS_US: ToothbrushProduct[] = [
     link: "https://link.amazon/B0erAArJa",
     isWinner: false,
     ctaText: "Shop Now",
-    voucher: {
-      code: "IO3OFF",
-      status: "expired",
-      discountText: "Expired Offer",
-      note: "Standard Retailer Terms Apply",
-    },
     description: [
       "Occupying our <b>#5 ranking</b>, the Oral-B iO3 Matt Black acts as the entry-level portal into Oral-B's magnetic micro-vibration lineup at an initial cost of <b>$59.99</b>. It retains the brand's celebrated circular bristle geometry for mechanical tooth-by-tooth plaque removal, supplemented by an omnidirectional <b>360° smart pressure ring</b> that illuminates red to protect sensitive gums from abrasive scrubbing. The unit offers three baseline programmes (Daily Clean, Sensitive, and Whitening) and includes a hard plastic travel case suited for transit.",
       "Regrettably, to meet this lower price tier, Oral-B stripped away virtually all the technological enhancements that define modern smart toothbrushes. The iO3 completely omits an <b>interactive OLED screen</b> and Bluetooth synchronisation, leaving users without quadrant timing guidance or missed-zone habit tracking. Furthermore, the handle weighs a cumbersome <b>136g</b> in hand, the internal motor emits a rasping <b>64dB mechanical drone</b>, and the uninspired <b>14-day battery</b> demands an excruciating 16-hour recharge cycle. When combined with proprietary iO refills running <b>$10 to $15 apiece</b> and an inflexible 30-day retail return window, the long-term cost proposition falls substantially short of modern unibody aluminium alternatives.",
