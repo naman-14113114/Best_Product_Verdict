@@ -130,8 +130,8 @@ export const LED_MASK_PRODUCTS: LedMaskProduct[] = [
     ],
     gifts: {
       totalValue: "£128",
-      title: "Cyber Monday: 3 Free Gifts Included (£128 Value)",
-      description: "For Cyber Monday, our clinical testing team confirmed Buudy is bundling their three signature skincare accessories completely free with every mask purchase for a limited period (£128 total value included at no extra cost).",
+      title: "24h Cyber Monday Extended: 3 Free Gifts Included (£128 Value)",
+      description: "For this 24-Hour Cyber Monday Extended event, our clinical testing team confirmed Buudy is bundling their three signature skincare accessories completely free with every mask purchase for a limited period (£128 total value included at no extra cost).",
       items: [
         {
           name: "Premium Travel Box",
