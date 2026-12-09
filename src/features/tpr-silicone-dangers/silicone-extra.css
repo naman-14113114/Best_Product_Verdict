@@ -1,0 +1,31 @@
+/* Additional utility styles for /silicone-led-mask-dangers (scoped to .tpr-led-mask) */
+.tpr-led-mask.tpr-led-mask.tpr-led-mask .prose {
+  color: #334155;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.tpr-led-mask.tpr-led-mask.tpr-led-mask .prose p + p {
+  margin-top: 1.25em;
+}
+
+.tpr-led-mask.tpr-led-mask.tpr-led-mask .prose strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.tpr-led-mask.tpr-led-mask.tpr-led-mask .bg-red-50\/20 {
+  background-color: rgba(254, 242, 242, 0.45);
+}
+
+.tpr-led-mask.tpr-led-mask.tpr-led-mask .hover\:bg-slate-50\/50:hover {
+  background-color: rgba(248, 250, 252, 0.5);
+}
+
+.tpr-led-mask.tpr-led-mask.tpr-led-mask .rounded-tr-xl {
+  border-top-right-radius: 0.75rem;
+}
+
+.tpr-led-mask.tpr-led-mask.tpr-led-mask .text-red-600 {
+  color: #dc2626;
+}
