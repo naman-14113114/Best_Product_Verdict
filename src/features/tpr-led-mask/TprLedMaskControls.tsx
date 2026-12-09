@@ -65,6 +65,19 @@ export function TprLedMaskControls() {
       } catch (_) {}
     });
 
+    const video = root.querySelector<HTMLVideoElement>("[data-led-verdict-video]");
+    const playButton = root.querySelector<HTMLButtonElement>("[data-led-video-play]");
+    const syncVideoButton = () => {
+      if (!video || !playButton) return;
+      const playing = !video.paused && !video.ended;
+      playButton.style.opacity = playing ? "0" : "1";
+      playButton.style.pointerEvents = playing ? "none" : "auto";
+      playButton.tabIndex = playing ? -1 : 0;
+    };
+    ["play", "pause", "ended", "error"].forEach((name) => {
+      video?.addEventListener(name, syncVideoButton);
+    });
+
     // 4. Metric progress bars intersection observer & animation
     let observer: IntersectionObserver | null = null;
     const setupObserver = () => {
@@ -136,6 +149,11 @@ export function TprLedMaskControls() {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
+      if (target.closest("[data-led-video-play]")) {
+        video?.play().catch(syncVideoButton);
+        return;
+      }
+
       const anchor = target.closest<HTMLAnchorElement>("a[href]");
       if (anchor) {
         try {
@@ -192,6 +210,9 @@ export function TprLedMaskControls() {
     root.addEventListener("click", handleClick);
     return () => {
       root.removeEventListener("click", handleClick);
+      ["play", "pause", "ended", "error"].forEach((name) => {
+        video?.removeEventListener(name, syncVideoButton);
+      });
       if (observer) observer.disconnect();
     };
   }, []);

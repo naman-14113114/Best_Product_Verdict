@@ -73,9 +73,9 @@ export default function BestLedFaceMaskUkPage() {
       },
       {
         "@type": "Person",
-        "@id": "https://www.bestproductverdict.com/#author-dr-megan-vincze",
-        "name": "Dr. Megan Vincze",
-        "jobTitle": "Certified Dermatologist & Beauty Technology Expert",
+        "@id": "https://www.bestproductverdict.com/#author-dr-shannon",
+        "name": "Dr. Shannon",
+        "jobTitle": "Consultant Dermatologist",
         "worksFor": {
           "@id": "https://www.bestproductverdict.com/#organization",
         },
@@ -112,7 +112,7 @@ export default function BestLedFaceMaskUkPage() {
           "Compare the top 5 best LED face masks in the UK for 2026. Ranked for light therapy wavelengths, face and neck coverage, red light therapy, wrinkles, acne and overall value.",
         "image": "https://www.bestproductverdict.com/img/TOP%205%20LED%20Mask%20uk.png",
         "author": {
-          "@id": "https://www.bestproductverdict.com/#author-dr-megan-vincze",
+          "@id": "https://www.bestproductverdict.com/#author-dr-shannon",
         },
         "publisher": {
           "@id": "https://www.bestproductverdict.com/#organization",
@@ -163,7 +163,7 @@ export default function BestLedFaceMaskUkPage() {
           "@type": "Review",
           "author": {
             "@type": "Person",
-            "name": "Dr. Megan Vincze",
+            "name": "Dr. Shannon",
           },
           "reviewRating": {
             "@type": "Rating",
