@@ -8,7 +8,11 @@ const ATTRIBUTION_KEYS = [
   "utm_campaign", "utm_content", "utm_term", "utm_id",
 ];
 
-export function TprLedMaskControls() {
+export function TprLedMaskControls({
+  productTitle = "Buudy 7 Colour LED Mask",
+}: {
+  productTitle?: string;
+} = {}) {
   useEffect(() => {
     const root = document.getElementById("tpr-led-mask");
     if (!root) return;
@@ -183,7 +187,7 @@ export function TprLedMaskControls() {
             try {
               trackOutboundClick(
                 anchor.href,
-                "Buudy 7 Colour LED Mask",
+                productTitle,
                 1,
                 "LED face masks"
               );
@@ -215,7 +219,7 @@ export function TprLedMaskControls() {
       });
       if (observer) observer.disconnect();
     };
-  }, []);
+  }, [productTitle]);
 
   return null;
 }

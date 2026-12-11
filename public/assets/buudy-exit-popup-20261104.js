@@ -9,6 +9,7 @@
   var site = verdict ? "bestproductverdict.com" : "trustpilotreview.shop";
   var key = "buudy_exit_popup_seen_v3";
   var paths = [
+    "/best-led-face-mask",
     "/best-led-face-mask-uk",
     "/best-led-face-mask-uk-2026",
     "/top-10/best-led-face-mask-uk-2026",
