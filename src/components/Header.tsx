@@ -6,12 +6,16 @@ import { useRouter, usePathname } from "next/navigation";
 import { Check, Search, Menu, X, ShieldCheck } from "lucide-react";
 import { getAllToothbrushGuideSlugs } from "@/data/toothbrushGuidesData";
 import { getAllLedMaskGuideSlugs } from "@/data/ledMaskGuidesData";
+import { hairGuideSlugs } from "@/data/hairGuides";
 
 const STANDALONE_PAGE_SLUGS = new Set([
   "best-electric-toothbrush-uk-2026",
   "best-led-face-mask-uk-2026",
   ...getAllToothbrushGuideSlugs(),
   ...getAllLedMaskGuideSlugs(),
+  "best-hair-dryer-uk-2026",
+  "best-hair-dryer-in-uk-2026",
+  ...hairGuideSlugs,
 ]);
 
 function shouldHideHeader(pathname: string | null): boolean {
@@ -34,7 +38,12 @@ function shouldHideHeader(pathname: string | null): boolean {
     clean.includes("new-advertorial") ||
     clean.includes("best-red-light") ||
     clean.includes("top-5-led-mask") ||
-    clean.includes("buudy-led-mask-uk")
+    clean.includes("buudy-led-mask-uk") ||
+    clean.includes("hair-dryer") ||
+    clean.includes("dyson-supersonic") ||
+    clean.includes("shark-speedstyle") ||
+    clean.includes("muuhu-vs-") ||
+    clean.includes("dyson-vs-shark")
   );
 }
 
