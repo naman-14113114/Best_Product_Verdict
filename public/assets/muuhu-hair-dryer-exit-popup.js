@@ -16,10 +16,12 @@
     "/dyson-vs-shark-vs-muuhu-uk"
   ];
 
-  var STORAGE_KEY = "muuhu_hair_dryer_exit_popup_seen_v1";
+  var market = /-us(?:-2026)?(?:\/|$)/.test(window.location.pathname) ? "us" : "uk";
+  ELIGIBLE_PATHS = ELIGIBLE_PATHS.concat(ELIGIBLE_PATHS.map(function(path) { return path.replace(/-uk(?=-2026$|$)/, "-us"); }));
+  var STORAGE_KEY = "muuhu_hair_dryer_exit_popup_seen_v1_" + market;
   var SHOW_DELAY_MS = 7000;
   var MOBILE_DELAY_MS = 14000;
-  var CTA_URL = "https://uk.muuhu.com/products/muuhu-hair-dryer?utm_source=bestproductverdict&utm_medium=exit_popup&utm_campaign=hair_dryer_exit&utm_content=last_chance";
+  var CTA_URL = "https://www.muuhu.com/products/muuhu-hair-dryer?market=" + market + "&utm_source=bestproductverdict&utm_medium=exit_popup&utm_campaign=hair_dryer_exit&utm_content=last_chance";
 
   function isEligiblePath(pathname) {
     return ELIGIBLE_PATHS.some(function (eligiblePath) {
@@ -47,7 +49,7 @@
     return;
   }
 
-  var offerPriceText = "£129 instead of £259";
+  var offerPriceText = market === "us" ? "$149 instead of $299" : "£149 instead of £299";
 
   var armed = false;
   var shown = false;

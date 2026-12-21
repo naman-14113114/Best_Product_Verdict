@@ -29,7 +29,7 @@ export const bestHairDryerLandingProductContent = {
           with heat.
         </p>
         <p className="text-slate-600 leading-relaxed">
-          At <strong>&pound;129</strong>, Muuhu combines a high-speed motor,
+          At <strong>&pound;149</strong>, Muuhu combines a high-speed motor,
           seven included attachments, ionic care, a 2-year warranty and a{" "}
           <strong>90-day money-back guarantee</strong>. It ranks first for the
           broadest drying and styling routine at the lowest current price in
@@ -83,7 +83,7 @@ export const bestHairDryerLandingProductContent = {
           finish than simple high-heat dryers.
         </li> */}
         <li>
-          <strong>Cost-Effective: </strong> At &pound;129 (was &pound;259), it
+          <strong>Cost-Effective: </strong> At &pound;149 (was &pound;299), it
           costs less than Dyson, Cloud Nine, Shark and ghd while giving shoppers
           a wider attachment set.
         </li>
@@ -275,7 +275,7 @@ export const bestHairDryerLandingProductContent = {
       <>
         <li>
           <strong>Still Costs More: </strong> At &pound;169.99, it sits above
-          the &pound;129 top pick while offering fewer styling options overall.
+          the &pound;149 top pick while offering fewer styling options overall.
         </li>
         <li>
           <strong>No Auto-Wrap Curlers: </strong> It covers drying, smoothing,
@@ -371,7 +371,7 @@ export const bestHairDryerLandingProductContent = {
       <>
         <li>
           <strong>Higher Price Than Muuhu:</strong> At &pound;229, it costs
-          &pound;100 more than the &pound;129 top pick.
+          &pound;80 more than the &pound;149 top pick.
         </li>
         <li>
           <strong>Not a Complete 7-in-1 System:</strong> Strong as a dryer, but

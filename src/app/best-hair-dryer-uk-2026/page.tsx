@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hairAlternates } from "@/lib/hairMarkets";
 import { LuxuryHairDryerLandingPage } from "@/components/LuxuryHairDryerLandingPage";
 
 export const metadata: Metadata = {
@@ -18,9 +19,7 @@ export const metadata: Metadata = {
     "hair dryer reviews uk",
     "7 in 1 hair styler",
   ],
-  alternates: {
-    canonical: "https://www.bestproductverdict.com/best-hair-dryer-uk-2026",
-  },
+  alternates: hairAlternates("/best-hair-dryer-uk-2026", "uk", "https://www.bestproductverdict.com"),
   openGraph: {
     title: "Best Hair Dryers UK (2026) | Top 5 Best Hair Dryer Reviews",
     description:
@@ -40,5 +39,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LuxuryHairDryerLandingPage />;
+  return <LuxuryHairDryerLandingPage pagePath="/best-hair-dryer-uk-2026" />;
 }
