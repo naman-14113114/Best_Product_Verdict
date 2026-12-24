@@ -49,47 +49,32 @@ function useCurrentDateFormatted() {
   return currentDateFormatted;
 }
 
-/* Dynamic UK Midnight Countdown Timer Hook */
+/* Dynamic UK Christmas Countdown Timer Hook (ends 25 Dec 2026 23:59:59 GMT) */
+const UK_CHRISTMAS_END_MS = Date.UTC(2026, 11, 25, 23, 59, 59);
+
 function useUkMidnightTimer() {
-  const [timeLeft, setTimeLeft] = useState<{ hours: string; minutes: string; seconds: string }>({
-    hours: "07",
-    minutes: "42",
-    seconds: "18",
+  const [timeLeft, setTimeLeft] = useState<{ days: string; hours: string; minutes: string; seconds: string }>({
+    days: "--",
+    hours: "--",
+    minutes: "--",
+    seconds: "--",
   });
 
   useEffect(() => {
     const calculateTimeLeft = () => {
-      try {
-        const now = new Date();
-        const ukTimeString = now.toLocaleString("en-US", { timeZone: "Europe/London" });
-        const ukDate = new Date(ukTimeString);
+      const diffMs = Math.max(0, UK_CHRISTMAS_END_MS - Date.now());
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const d = Math.floor(totalSeconds / 86400);
+      const h = Math.floor((totalSeconds % 86400) / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
 
-        const nextMidnight = new Date(ukDate);
-        nextMidnight.setHours(24, 0, 0, 0);
-
-        const diffMs = nextMidnight.getTime() - ukDate.getTime();
-        const totalSeconds = Math.max(0, Math.floor(diffMs / 1000));
-
-        const h = Math.floor(totalSeconds / 3600);
-        const m = Math.floor((totalSeconds % 3600) / 60);
-        const s = totalSeconds % 60;
-
-        setTimeLeft({
-          hours: h.toString().padStart(2, "0"),
-          minutes: m.toString().padStart(2, "0"),
-          seconds: s.toString().padStart(2, "0"),
-        });
-      } catch {
-        const now = new Date();
-        const midnight = new Date();
-        midnight.setHours(24, 0, 0, 0);
-        const diff = Math.max(0, Math.floor((midnight.getTime() - now.getTime()) / 1000));
-        setTimeLeft({
-          hours: Math.floor(diff / 3600).toString().padStart(2, "0"),
-          minutes: Math.floor((diff % 3600) / 60).toString().padStart(2, "0"),
-          seconds: (diff % 60).toString().padStart(2, "0"),
-        });
-      }
+      setTimeLeft({
+        days: d > 0 ? d.toString() : "",
+        hours: h.toString().padStart(2, "0"),
+        minutes: m.toString().padStart(2, "0"),
+        seconds: s.toString().padStart(2, "0"),
+      });
     };
 
     calculateTimeLeft();
@@ -315,7 +300,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
               </h3>
               <p className="font-sans text-sm sm:text-base text-slate-600 mb-6">
                 Full-coverage facial and cervical neck phototherapy with 7 clinical wavelengths, medical-grade silicone, and
-                exclusive Holiday Sale 3 free gifts suite (£128 value).
+                exclusive Christmas Sale 3 free gifts suite (£128 value).
               </p>
             </div>
 
@@ -339,7 +324,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
                   <span className="font-bold text-slate-800">CODE: {winnerProduct.voucher.code}</span>
                   <span className="bg-slate-900 text-white font-bold text-[10px] px-2 py-0.5 rounded flex items-center gap-1">
                     <Timer size={11} className="text-amber-400" />
-                    {timer.hours}h {timer.minutes}m {timer.seconds}s
+                    {timer.days && timer.days !== "--" ? `${timer.days}d ` : ""}{timer.hours}h {timer.minutes}m {timer.seconds}s
                   </span>
                 </div>
               </div>
@@ -356,7 +341,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 rounded-none bg-slate-900 text-[#f9ad26] border border-[#f9ad26]/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                    HOLIDAY SALE
+                    CHRISTMAS SALE
                   </span>
                 </div>
 
@@ -386,7 +371,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={16} className="text-blue-600 shrink-0" />
-                    <span><strong>Holiday Sale 3 Free Gifts Suite (£128 Value):</strong> Case (£39) + Torch (£70) + Guide (£19).</span>
+                    <span><strong>Christmas Sale 3 Free Gifts Suite (£128 Value):</strong> Case (£39) + Torch (£70) + Guide (£19).</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={16} className="text-blue-600 shrink-0" />
