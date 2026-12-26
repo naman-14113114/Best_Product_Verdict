@@ -49,12 +49,10 @@ function useCurrentDateFormatted() {
   return currentDateFormatted;
 }
 
-/* Dynamic UK Christmas Countdown Timer Hook (ends 25 Dec 2026 23:59:59 GMT) */
-const UK_CHRISTMAS_END_MS = Date.UTC(2026, 11, 25, 23, 59, 59);
-
+/* Dynamic UK End-of-Day Countdown Timer Hook (Europe/London midnight) */
 function useUkMidnightTimer() {
   const [timeLeft, setTimeLeft] = useState<{ days: string; hours: string; minutes: string; seconds: string }>({
-    days: "--",
+    days: "",
     hours: "--",
     minutes: "--",
     seconds: "--",
@@ -62,8 +60,15 @@ function useUkMidnightTimer() {
 
   useEffect(() => {
     const calculateTimeLeft = () => {
-      const diffMs = Math.max(0, UK_CHRISTMAS_END_MS - Date.now());
-      const totalSeconds = Math.floor(diffMs / 1000);
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23",
+      }).formatToParts(new Date());
+      const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+      const totalSeconds = Math.max(0, 86399 - (get("hour") * 3600 + get("minute") * 60 + get("second")));
       const d = Math.floor(totalSeconds / 86400);
       const h = Math.floor((totalSeconds % 86400) / 3600);
       const m = Math.floor((totalSeconds % 3600) / 60);
@@ -300,7 +305,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
               </h3>
               <p className="font-sans text-sm sm:text-base text-slate-600 mb-6">
                 Full-coverage facial and cervical neck phototherapy with 7 clinical wavelengths, medical-grade silicone, and
-                exclusive Christmas Sale 3 free gifts suite (£128 value).
+                exclusive Christmas Extended 3 free gifts suite (£128 value).
               </p>
             </div>
 
@@ -341,7 +346,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 rounded-none bg-slate-900 text-[#f9ad26] border border-[#f9ad26]/40 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-xs whitespace-nowrap">
-                    CHRISTMAS SALE
+                    CHRISTMAS EXTENDED
                   </span>
                 </div>
 
@@ -371,7 +376,7 @@ export function LuxuryLedMaskArticlePage({ article }: { article: LedMaskArticle 
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={16} className="text-blue-600 shrink-0" />
-                    <span><strong>Christmas Sale 3 Free Gifts Suite (£128 Value):</strong> Case (£39) + Torch (£70) + Guide (£19).</span>
+                    <span><strong>Christmas Extended 3 Free Gifts Suite (£128 Value):</strong> Case (£39) + Torch (£70) + Guide (£19).</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={16} className="text-blue-600 shrink-0" />
